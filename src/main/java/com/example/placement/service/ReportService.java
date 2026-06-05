@@ -11,6 +11,11 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.stereotype.Service;
+import com.itextpdf.kernel.pdf.PdfDocument;
+import com.itextpdf.kernel.pdf.PdfWriter;
+import com.itextpdf.layout.Document;
+import com.itextpdf.layout.element.Paragraph;
+import com.itextpdf.layout.element.Table;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -49,6 +54,33 @@ public class ReportService {
                 r.createCell(4).setCellValue(app.getAppliedAt().toString());
             }
             workbook.write(out);
+            return out.toByteArray();
+        }
+    }
+
+    public byte[] generatePdfReport() throws IOException {
+        try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            PdfDocument pdf = new PdfDocument(new PdfWriter(out));
+            Document document = new Document(pdf);
+            document.add(new Paragraph("Placement Report"));
+            document.add(new Paragraph("Generated on: " + LocalDate.now()));
+
+            Table table = new Table(5);
+            table.addHeaderCell("Application ID");
+            table.addHeaderCell("Student");
+            table.addHeaderCell("Job Title");
+            table.addHeaderCell("Status");
+            table.addHeaderCell("Applied At");
+
+            for (Application app : applicationRepository.findAll()) {
+                table.addCell(String.valueOf(app.getId()));
+                table.addCell(app.getStudent() != null ? app.getStudent().getName() : "");
+                table.addCell(app.getJob() != null ? app.getJob().getTitle() : "");
+                table.addCell(app.getStatus() != null ? app.getStatus() : "");
+                table.addCell(app.getAppliedAt() != null ? app.getAppliedAt().toString() : "");
+            }
+            document.add(table);
+            document.close();
             return out.toByteArray();
         }
     }

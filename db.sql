@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS resumes (
   CONSTRAINT fk_resume_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS placement_reports (
+CREATE TABLE IF NOT EXISTS reports (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
   title VARCHAR(255),
   report_date DATE,

@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Student Profile</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="/static/css/dashboard.css" rel="stylesheet">
+  <link href="/css/dashboard.css" rel="stylesheet">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
   <div class="container-fluid">
     <a class="navbar-brand" href="#">Placement Portal</a>
     <div class="d-flex">
+      <button class="btn btn-outline-secondary me-2" id="darkModeBtn" type="button">Dark</button>
       <button class="btn btn-outline-secondary" id="logoutBtn">Logout</button>
     </div>
   </div>
@@ -25,8 +26,15 @@
       <div class="mb-3"><label>CGPA</label><input id="cgpa" type="number" step="0.1" min="0" max="10" class="form-control"></div>
       <button class="btn btn-primary">Save Profile</button>
     </form>
+    <hr>
+    <h5>Resume</h5>
+    <form id="resumeForm">
+      <div class="mb-3"><label>Upload PDF Resume</label><input id="resumeFile" type="file" accept="application/pdf" class="form-control"></div>
+      <button class="btn btn-outline-primary" type="submit">Upload Resume</button>
+      <a class="btn btn-outline-secondary ms-2" id="resumeDownload" href="/api/student/me/resume/download">Download Current Resume</a>
+    </form>
   </div>
 </div>
-<script src="/static/js/dashboard.js"></script>
+<script src="/js/dashboard.js"></script>
 </body>
 </html>

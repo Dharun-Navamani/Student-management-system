@@ -26,7 +26,8 @@ public class SecurityConfig {
         JwtAuthenticationFilter jwtFilter = new JwtAuthenticationFilter(jwtUtil);
         http.csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**", "/", "/index.html", "/student.html", "/company.html", "/admin.html", "/css/**", "/js/**", "/favicon.ico").permitAll()
+                        .requestMatchers("/api/auth/**", "/", "/index.html", "/student.html", "/company.html", "/admin.html",
+                                "/student-profile.html", "/company-profile.html", "/css/**", "/js/**", "/images/**", "/favicon.ico").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/company/**").hasRole("COMPANY")
                         .requestMatchers("/api/student/**").hasRole("STUDENT")

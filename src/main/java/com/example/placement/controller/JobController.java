@@ -1,10 +1,14 @@
 package com.example.placement.controller;
 
+import com.example.placement.dto.JobRequest;
 import com.example.placement.entity.Job;
 import com.example.placement.service.JobService;
+import jakarta.validation.Valid;
+import jakarta.validation.groups.Default;
 import java.util.Map;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -18,8 +22,10 @@ public class JobController {
     public ResponseEntity<?> search(@RequestParam(defaultValue = "") String q,
                                     @RequestParam(defaultValue = "0") int page,
                                     @RequestParam(defaultValue = "10") int size,
-                                    @RequestParam(required = false) Double minCgpa) {
-        Page<Job> p = jobService.search(q, page, size, minCgpa);
+                                    @RequestParam(required = false) Double minCgpa,
+                                    @RequestParam(defaultValue = "postedAt") String sortBy,
+                                    @RequestParam(defaultValue = "desc") String sortDir) {
+        Page<Job> p = jobService.search(q, page, size, minCgpa, sortBy, sortDir);
         return ResponseEntity.ok(p);
     }
 
@@ -31,19 +37,26 @@ public class JobController {
     }
 
     @PostMapping
-    public ResponseEntity<?> postJob(@RequestBody Job job) {
-        Long companyId = job.getCompany()!=null?job.getCompany().getId():null;
-        if (companyId==null) return ResponseEntity.badRequest().body(Map.of("error","company id required in payload"));
-        Job saved = jobService.postJob(companyId, job);
+    public ResponseEntity<?> postJob(@Validated({Default.class, JobRequest.Create.class}) @RequestBody JobRequest request) {
+        Job job = toJob(request);
+        Job saved = jobService.postJob(request.getCompanyId(), job);
         return ResponseEntity.ok(saved);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateJob(@PathVariable Long id, @RequestBody Job job) {
-        Job updated = jobService.updateJob(id, job);
+    public ResponseEntity<?> updateJob(@PathVariable Long id, @Valid @RequestBody JobRequest request) {
+        Job updated = jobService.updateJob(id, toJob(request));
         return ResponseEntity.ok(updated);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteJob(@PathVariable Long id){ jobService.delete(id); return ResponseEntity.ok(Map.of("deleted", id)); }
+
+    private Job toJob(JobRequest request) {
+        Job job = new Job();
+        job.setTitle(request.getTitle());
+        job.setDescription(request.getDescription());
+        job.setMinCgpa(request.getMinCgpa());
+        return job;
+    }
 }

@@ -7,6 +7,7 @@ import com.example.placement.repository.JobRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -29,8 +30,10 @@ public class JobService {
         return jobRepo.save(job);
     }
 
-    public Page<Job> search(String q, int page, int size, Double minCgpa) {
-        Page<Job> pageResults = jobRepo.findByTitleContainingIgnoreCaseOrDescriptionContainingIgnoreCase(q,q, PageRequest.of(page,size));
+    public Page<Job> search(String q, int page, int size, Double minCgpa, String sortBy, String sortDir) {
+        Sort.Direction direction = "asc".equalsIgnoreCase(sortDir) ? Sort.Direction.ASC : Sort.Direction.DESC;
+        Sort sort = Sort.by(direction, sortBy);
+        Page<Job> pageResults = jobRepo.findByTitleContainingIgnoreCaseOrDescriptionContainingIgnoreCase(q,q, PageRequest.of(page,size, sort));
         if (minCgpa == null) return pageResults;
         List<Job> filtered = pageResults.getContent().stream()
                 .filter(job -> job.getMinCgpa() == null || job.getMinCgpa() <= minCgpa)

@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "placement_reports")
+@Table(name = "reports")
 public class PlacementReport {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

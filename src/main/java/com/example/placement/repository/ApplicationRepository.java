@@ -7,4 +7,5 @@ import java.util.List;
 public interface ApplicationRepository extends JpaRepository<Application, Long> {
     List<Application> findByJobId(Long jobId);
     List<Application> findByStudentId(Long studentId);
+    boolean existsByStudentIdAndJobId(Long studentId, Long jobId);
 }

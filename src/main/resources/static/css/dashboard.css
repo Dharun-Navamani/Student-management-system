@@ -4,3 +4,34 @@ body { background: #f5f7fb; }
 .job-card { transition: transform .15s ease; }
 .job-card:hover { transform: translateY(-2px); }
 .btn-outline-primary { border-width: 2px; }
+
+.dark-mode {
+  background: #101418;
+  color: #e8eef5;
+}
+
+.dark-mode .navbar,
+.dark-mode .card,
+.dark-mode .table,
+.dark-mode .form-control,
+.dark-mode .form-select {
+  background-color: #18212b !important;
+  color: #e8eef5;
+}
+
+.dark-mode .card,
+.dark-mode .form-control,
+.dark-mode .form-select,
+.dark-mode .border {
+  border-color: #314050 !important;
+}
+
+.dark-mode .table {
+  --bs-table-bg: #18212b;
+  --bs-table-color: #e8eef5;
+  --bs-table-border-color: #314050;
+}
+
+.dark-mode a {
+  color: #8ab4ff;
+}

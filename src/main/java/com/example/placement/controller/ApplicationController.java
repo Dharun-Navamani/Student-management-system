@@ -1,13 +1,14 @@
 package com.example.placement.controller;
 
+import com.example.placement.dto.ApplyRequest;
+import com.example.placement.dto.StatusUpdateRequest;
 import com.example.placement.entity.Application;
 import com.example.placement.service.ApplicationService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
-
 @RestController
 @RequestMapping("/api/applications")
 public class ApplicationController {
@@ -16,9 +17,8 @@ public class ApplicationController {
     public ApplicationController(ApplicationService applicationService) { this.applicationService = applicationService; }
 
     @PostMapping("/apply")
-    public ResponseEntity<?> apply(@RequestBody Map<String,Long> body){
-        Long studentId = body.get("studentId"); Long jobId = body.get("jobId");
-        Application a = applicationService.apply(studentId, jobId);
+    public ResponseEntity<?> apply(@Valid @RequestBody ApplyRequest body){
+        Application a = applicationService.apply(body.getStudentId(), body.getJobId());
         return ResponseEntity.ok(a);
     }
 
@@ -29,8 +29,8 @@ public class ApplicationController {
     public ResponseEntity<List<Application>> byStudent(@PathVariable Long studentId){ return ResponseEntity.ok(applicationService.getByStudent(studentId)); }
 
     @PostMapping("/status/{id}")
-    public ResponseEntity<?> updateStatus(@PathVariable Long id, @RequestBody Map<String,String> body){
-        Application a = applicationService.updateStatus(id, body.get("status"));
+    public ResponseEntity<?> updateStatus(@PathVariable Long id, @Valid @RequestBody StatusUpdateRequest body){
+        Application a = applicationService.updateStatus(id, body.getStatus());
         return ResponseEntity.ok(a);
     }
 }
